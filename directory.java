@@ -40,9 +40,16 @@ public class directory extends item{
         }
         return it;
     }
+    public void setRoot(directory di){
+        root = di;
+    }
+    public directory getRoot(){
+        return root;
+    }
+    /*
     public String getPath(String p){    // This is not recursion unless you can put a directory inside itself
         String path = String.join("\\", this.getName(), p);
         if (root != null) path = root.getPath(path);
         return path;
-    }
+    }*/
 }

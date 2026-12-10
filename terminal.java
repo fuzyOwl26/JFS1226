@@ -14,7 +14,7 @@ void main() throws Exception {
 
 
     while (true) {      // it loops yay
-        System.out.print(username + "@JFS1226:" + di.getName() + "$ ");
+        System.out.print(username + "@JFS1226:" + di.getName() + "$ "); // nd amog; cd amog -> di.getname(): null
         in = br.readLine();
         st = new StringTokenizer(in);
         String stac = st.nextToken();
@@ -22,17 +22,22 @@ void main() throws Exception {
         switch (stac) {
             case "ls":
                 System.out.println(ls(di));
-                break;/*
+                break;
             case "cd":
+                // Get name of target directory
                 if (st.hasMoreTokens()) stac = st.nextToken();
                 else{
-                    System.out.print("Enter directory to enter (blank to cancel):  ");
+                    System.out.print("cd: Enter directory (blank to cancel):  ");
                     stac = br.readLine();
                 }
+                // acquire target directory
+                if (stac == "..") {di = di.getRoot();}
+                else if (stac == "~") {di = root;}
+                else {
+                    di = (directory) di.getitem(stac, "directory");     // gets from current directory
+                }
 
-                di = (directory) di.getitem(stac, "directory");     // gets from current directory
-
-                break;*/
+                break;
             case "ni":
                 if (st.hasMoreTokens()) {
                     in = st.nextToken();

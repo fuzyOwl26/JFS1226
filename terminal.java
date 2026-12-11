@@ -20,20 +20,19 @@ void main() throws Exception {
         String stac = st.nextToken();
 
         switch (stac) {
-            case "item":
+            case "check":
                 if (st.hasMoreTokens()){
                     stac = st.nextToken();
                 } else {
-                    System.out.print("item: enter name:  ");
+                    System.out.print("check: enter name:  ");
                     stac = br.readLine();
                 }
                 it = di.getitem(stac);
-                if (it == null){
-                    System.out.println("item: " + di.getName() + ".getitem(" + stac + ") returns null");
-                }else {
+                if (it != null){
                     System.out.println(it.getName());
                     System.out.println(it.getType());
                 }
+                break;
             case "ls":
                 System.out.println(ls(di));
                 break;
@@ -49,7 +48,7 @@ void main() throws Exception {
                 else if (stac == "~") {di = root;}
                 else {
                     cd = (directory) di.getitem(stac, "directory");     // gets from current directory
-                    // getItem NOT RETURNING ITEM
+                    // getItem fixed, have yet to test cd
                     System.out.println(cd.getName());
                     System.out.println(cd.getType());
                     try {

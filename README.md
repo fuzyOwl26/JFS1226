@@ -8,12 +8,13 @@ Here are all the commands you can do right now:
 
 - ls; list directory contents
 - ni/nd/nf [newname]; create new item/directory/file within current directory
+- check [name]; verify item exists by viewing name and type
 - date; nothing yet
 - exit; end the simulation
 
 Here are some commands you cannot do right now:
 
-- cd [directory within current directory]
+- cd [directory within current directory] (you probably could but I haven't tested it yet)
 - nano/vim/vi [filename]
 - cat [filename]
 - start [filename]

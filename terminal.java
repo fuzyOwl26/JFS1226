@@ -7,19 +7,27 @@ void main() throws Exception {
     StringTokenizer st;
     String username = "localuser";
 
-    String in;
+    String in, path = root.getName();    //path does not work yet
     item it;
     file fi;
-    directory di = root, cd;
+    directory di = root, cd;    // di is the current directory, cd is the changing directory
 
 
     while (true) {      // it loops yay
-        System.out.print(username + "@JFS1226:" + di.getName() + "$ "); // nd amog; cd amog -> di.getname(): null
+        System.out.print(username + "@JFS1226:" + path + "$ ");     // WHY AM I ALWAYS IN ROOT
         in = br.readLine();
         st = new StringTokenizer(in);
         String stac = st.nextToken();
 
         switch (stac) {
+            case "item":
+                if (st.hasMoreTokens()){
+                    stac = st.nextToken();
+                } else {
+                    System.out.print("item: enter name:  ");
+                    stac = br.readLine();
+                }
+                di.getitem(stac);
             case "ls":
                 System.out.println(ls(di));
                 break;
@@ -34,9 +42,19 @@ void main() throws Exception {
                 if (stac == "..") {di = di.getRoot();}
                 else if (stac == "~") {di = root;}
                 else {
-                    di = (directory) di.getitem(stac, "directory");     // gets from current directory
+                    cd = (directory) di.getitem(stac, "directory");     // gets from current directory
+                    // getItem NOT RETURNING ITEM
+                    System.out.println(cd.getName());
+                    System.out.println(cd.getType());
+                    try {
+                        path = getPath(cd);    //
+                        di = cd;
+                        System.out.println("success; in directory " + di + ", filepath is " + path);
+                    } catch (NullPointerException e) {
+                        System.out.println(e.getMessage());
+                        break;
+                    }
                 }
-
                 break;
             case "ni":
                 if (st.hasMoreTokens()) {
@@ -100,6 +118,14 @@ String ls(directory di){
     return String.join("", out, "\n");
 }
 //String ls(directory di, String option){}
+String getPath(directory directory){
+    String path = directory.getName();
+    while (directory.getName() != "~"){
+        directory = directory.getRoot();
+        String.join("/", path, directory.getName());
+    }
+    return path;
+}
 directory cd(String s){
     directory di = null;
 

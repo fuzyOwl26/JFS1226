@@ -27,7 +27,13 @@ void main() throws Exception {
                     System.out.print("item: enter name:  ");
                     stac = br.readLine();
                 }
-                di.getitem(stac);
+                it = di.getitem(stac);
+                if (it == null){
+                    System.out.println("item: " + di.getName() + ".getitem(" + stac + ") returns null");
+                }else {
+                    System.out.println(it.getName());
+                    System.out.println(it.getType());
+                }
             case "ls":
                 System.out.println(ls(di));
                 break;

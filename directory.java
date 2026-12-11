@@ -20,20 +20,31 @@ public class directory extends item{
     }
     public item getitem(String name){
         item it = null, t; int i = 0;
-        while (it != null){
-            t = content.get(i);
-            if (t.getName() == name){
-                it = t;
+        String itt, itn;
+        System.out.println("directory.getitem: Searching " + this.getName() + ".content for item " + name + "...");
+
+        while (it == null && i > -1){
+            try {
+                t = content.get(i);
+                System.out.println("directory.getitem: content.get(" + i + "): " + t.getType() + " " + t.getName());
+                if (t.getName().equals(name)){
+                    it = t;
+                    System.out.println("directory.getitem: found " + t.getType() + " " + t.getName());
+                }
+                i++;
+            } catch (IndexOutOfBoundsException e){
+                i = -1;
+                System.out.println("directory.getitem: did not find item " + name + " in directory " + this.getName());
             }
-            i++;
         }
+
         return it;
     }
     public item getitem(String name, String type){
         item it = null, t; int i = 0;
         while (it != null){
             t = content.get(i);
-            if (t.getName() == name && t.getType() == type){
+            if (t.getName().equals(name) && t.getType().equals(type)){
                 it = t;
             }
             i++;

@@ -1,6 +1,6 @@
 import java.util.ArrayList;
 
-public class directory extends item{
+public class directory extends item {
     private ArrayList<item> content;
     private directory root;
     public directory(String newname, directory di){
@@ -35,12 +35,15 @@ public class directory extends item{
     }
     public item getitem(String name, String type){
         item it = null, t; int i = 0;
-        while (it != null){
-            t = content.get(i);
-            if (t.getName().equals(name) && t.getType().equals(type)){
-                it = t;
-            }
-            i++;
+
+        while (it == null && i > -1){
+            try {
+                t = content.get(i);
+                if (t.getName().equals(name) && t.getType().equals(type)){
+                    it = t;
+                }
+                i++;
+            } catch (IndexOutOfBoundsException e){i = -1;}
         }
         return it;
     }

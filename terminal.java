@@ -49,8 +49,7 @@ void main() throws Exception {
                 else {
                     cd = (directory) di.getitem(stac, "directory");     // gets from current directory
                     // getItem fixed, have yet to test cd
-                    System.out.println(cd.getName());
-                    System.out.println(cd.getType());
+                    // System.out.println("in " + cd.getType() + " " + cd.getName());
                     try {
                         path = getPath(cd);    //
                         di = cd;
@@ -60,6 +59,7 @@ void main() throws Exception {
                         break;
                     }
                 }
+
                 break;
             case "ni":
                 if (st.hasMoreTokens()) {
@@ -127,7 +127,7 @@ String getPath(directory directory){
     String path = directory.getName();
     while (directory.getName() != "~"){
         directory = directory.getRoot();
-        String.join("/", path, directory.getName());
+        path = directory.getName() + "/" + path; //String.join("/", path, directory.getName());
     }
     return path;
 }

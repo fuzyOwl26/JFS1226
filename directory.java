@@ -2,11 +2,9 @@ import java.util.ArrayList;
 
 public class directory extends item {
     private ArrayList<item> content;
-    private directory root;
     public directory(String newname, directory di){
-        super(newname, "directory");
+        super(newname,"directory", di);
         content = new ArrayList<item>();
-        root = di;
     }
     public void addcontent(item i){
         content.add(i);
@@ -46,12 +44,6 @@ public class directory extends item {
             } catch (IndexOutOfBoundsException e){i = -1;}
         }
         return it;
-    }
-    public void setRoot(directory di){
-        root = di;
-    }
-    public directory getRoot(){
-        return root;
     }
     public void print(int depth){
         super.print(depth);

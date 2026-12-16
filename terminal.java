@@ -1,8 +1,8 @@
 /* David Allen
 * JFS1226 terminal
 * This starts up the command line interface for the JFileSystem */
+directory root = new directory("~", null);
 void main() throws Exception {
-    directory root = new directory("~", null);
     BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
     StringTokenizer st;
     String username = "localuser";
@@ -94,7 +94,7 @@ void main() throws Exception {
                 } else {
                     in = newName("item");
                 }
-                di.addcontent(prepareItem(in));
+                di.addcontent(prepareItem(in, di));
                 System.out.println(ls(di));
                 break;
             case "nd":
@@ -112,13 +112,15 @@ void main() throws Exception {
                 } else {
                     in = newName("file");
                 }
-                di.addcontent(prepareFile(in));
+                di.addcontent(prepareFile(in, di));
                 System.out.println(ls(di));
                 break;
             case "date":
                 // TODO: java get date
                 System.out.println("idk lmao");
-            case null: break;
+            case null:
+            case "":
+                break;
             case "username":
                 if (st.hasMoreTokens()) {
                     username = st.nextToken();
@@ -164,14 +166,17 @@ directory cd(String s){
     return di;
 }
 
-item prepareItem(String name){
-    return new item(name);
+item prepareItem(String name, directory di){
+    return new item(name, di);
 }
-file prepareFile(String name){
-    return new file(name);
+file prepareFile(String name, directory di){
+    return new file(name, di);
 }
 directory prepareDirectory(String name, directory di){
     return new directory(name, di);
+}
+directory getRoot(){
+    return this.root;
 }
 String newName(String type) throws Exception{   // TODO: prevent duplicates
     BufferedReader br = new BufferedReader(new InputStreamReader(System.in));

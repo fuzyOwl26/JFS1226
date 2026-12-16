@@ -1,10 +1,10 @@
 public class file extends item{
     private String content;
-    public file(String newname){
-        super(newname, "file");
+    public file(String newname, directory root){
+        super(newname, "file", root);
     }
-    public file(String newname, String c){
-        super(newname, "file");
+    public file(String newname, String c, directory root){
+        super(newname, "file", root);
         content = c;
     }
     public void setContent(String c){

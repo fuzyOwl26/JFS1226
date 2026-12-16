@@ -21,4 +21,7 @@ public class item {
     public String getType(){
         return type;
     }
+    public void print(int depth){
+        System.out.println(type + " " + name);
+    }
 }

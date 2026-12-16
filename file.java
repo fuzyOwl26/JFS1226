@@ -16,4 +16,8 @@ public class file extends item{
     public String getContent(){
         return content;
     }
+    public void print(int depth){
+        super.print(depth);
+        System.out.println('\t' + content.length());
+    }
 }

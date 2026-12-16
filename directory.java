@@ -53,6 +53,24 @@ public class directory extends item {
     public directory getRoot(){
         return root;
     }
+    public void print(int depth){
+        super.print(depth);
+        if (depth == 0) {
+            System.out.println('\t' + (content.indexOf(content.getLast()) + 1));
+        } else {
+            depth--;
+            int ii = 0;
+            item it = content.getLast(), ni = content.getFirst();
+            System.out.print("\t");
+            ni.print(depth);
+            while (ni != it) {
+                ii++;
+                ni = content.get(ii);
+                System.out.print("\t");
+                if (ni.getType().equals("directory")) ni.print(depth);
+            }
+        }
+    }
     /*
     public String getPath(String p){    // This is not recursion unless you can put a directory inside itself
         String path = String.join("\\", this.getName(), p);

@@ -33,6 +33,33 @@ void main() throws Exception {
                     System.out.println(it.getType());
                 }
                 break;
+            case "print":
+                if (st.hasMoreTokens()){
+                    stac = st.nextToken();
+                } else {
+                    System.out.print("print: enter name:  ");
+                    stac = br.readLine();
+                }
+                if (stac.equals("") || stac.equals(".")){
+                    it = di;
+                } else {
+                    try {
+                        it = di.getitem(stac);
+                        it.getType();
+                    } catch (NullPointerException e) {
+                        System.out.println("null");
+                        break;
+                    }
+                }
+                if (st.hasMoreTokens()){
+                    stac = st.nextToken();
+                } else {
+                    System.out.print("print: Do recursive? (y/n/#):  ");    // number of iterations to recurse
+                    stac = br.readLine();
+                }
+                if (stac.matches(".*[yY].*")) it.print(-1);     // will print all nested directories, not recommended for the Library of Babel
+                else if (stac.matches(".*[0-9].*")) it.print(Integer.parseInt(stac));   // will print nested directories up to a specific iteration
+                else it.print(0);   // print
             case "ls":
                 System.out.println(ls(di));
                 break;

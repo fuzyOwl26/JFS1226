@@ -40,7 +40,7 @@ void main() throws Exception {
                     System.out.print("print: enter name:  ");
                     stac = br.readLine();
                 }
-                if (stac.equals("") || stac.equals(".")){
+                if (stac.isEmpty() || stac.equals(".")){
                     it = di;
                 } else {
                     try {
@@ -71,8 +71,8 @@ void main() throws Exception {
                     stac = br.readLine();
                 }
                 // acquire target directory
-                if (stac == "..") {di = di.getRoot();}
-                else if (stac == "~") {di = root;}
+                if (stac.equals("..")) {di = di.getRoot();}
+                else if (stac.equals("~")) {di = root;}
                 else {
                     cd = (directory) di.getitem(stac, "directory");     // gets from current directory
                     // getItem fixed, have yet to test cd
@@ -154,7 +154,7 @@ String ls(directory di){
 //String ls(directory di, String option){}
 String getPath(directory directory){
     String path = directory.getName();
-    while (directory.getName() != "~"){
+    while (!directory.getName().equals("~")){
         directory = directory.getRoot();
         path = directory.getName() + "/" + path; //String.join("/", path, directory.getName());
     }

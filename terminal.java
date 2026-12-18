@@ -1,13 +1,13 @@
 /* David Allen
 * JFS1226 terminal
-* This starts up the command line interface for the JFileSystem */
+* This is the command line interface for the JFileSystem */
 directory root = new directory("~", null);
 void main() throws Exception {
     BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
     StringTokenizer st;
     String username = "localuser";
 
-    String in, path = root.getName();    //path does not work yet
+    String in, path = root.getName();
     item it;
     file fi;
     directory di = root, cd;    // di is the current directory, cd is the changing directory
@@ -70,23 +70,30 @@ void main() throws Exception {
                     System.out.print("cd: Enter directory (blank to cancel):  ");
                     stac = br.readLine();
                 }
+                // System.out.println("cd: switching to directory \""+stac+"\"...");
+
                 // acquire target directory
-                if (stac.equals("..")) {di = di.getRoot();}
-                else if (stac.equals("~")) {di = root;}
-                else {
-                    cd = (directory) di.getitem(stac, "directory");     // gets from current directory
-                    // getItem fixed, have yet to test cd
-                    // System.out.println("in " + cd.getType() + " " + cd.getName());
-                    try {
-                        path = getPath(cd);    //
-                        di = cd;
-                        System.out.println("success; in directory " + di + ", filepath is " + path);
-                    } catch (NullPointerException e) {
-                        System.out.println(e.getMessage());
-                        break;
-                    }
+                if (stac.equals("..")) {cd = di.getRoot();}     // move to root of current directory
+                else if (stac.equals("~")) {cd = root;}         // move to home directory
+                else {cd = (directory) di.getitem(stac, "directory");}  // move to directory within current directory
+
+                // set current directory to target directory and confirm command was successful
+                try {
+                    path = getPath(cd);
+                    //System.out.println("cd: entering directory " + cd.getName() + ", filepath is " + path);
+                } catch (NullPointerException e) {  // target directory does not exist
+                    System.out.println("cd: " + e.getMessage());
+                    path = getPath(di);
+                    break;
+                } catch (Exception e) {     // other error
+                    System.out.println("cd: " + e.getMessage());
+                    System.out.println("\tcurrent directory is " + di.getName());
+                    System.out.println("\ttarget directory is " + cd.getName());
+                    path = getPath(di);
+                    break;
                 }
 
+                di = cd;
                 break;
             case "ni":
                 if (st.hasMoreTokens()) {
@@ -154,10 +161,13 @@ String ls(directory di){
 //String ls(directory di, String option){}
 String getPath(directory directory){
     String path = directory.getName();
+    //StringBuilder sb = new StringBuilder(path) ;
     while (!directory.getName().equals("~")){
         directory = directory.getRoot();
-        path = directory.getName() + "/" + path; //String.join("/", path, directory.getName());
+        //sb.append("/" + directory.getName());
+        path = String.join("/", directory.getName(), path);
     }
+    //return sb.toString();
     return path;
 }
 directory cd(String s){

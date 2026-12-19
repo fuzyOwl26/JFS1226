@@ -138,7 +138,7 @@ void main() throws Exception {
                 break;
             case "exit":
             default:
-                System.out.println("ERROR: The term \"" + stac + "\" is not a valid command");
+                System.out.println("ERROR: The term \"" + stac + "\" is not a validChars command");
                 // TODO: "similar commands are:"
         }
     }
